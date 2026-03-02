@@ -1,0 +1,96 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    
+    
+    <script src="https://agarci9inscastellet.github.io/scaperoom/js/scaperoom.js"></script>
+
+    <script>
+      
+      if (new URLSearchParams(window.location.search).has('clear')) {
+        resetStatus();
+      }
+    </script>
+  </head>
+  <body>
+    <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+      <a-assets>
+        
+        <a-asset-item id="apartment" src="house_interior.glb"></a-asset-item>
+        <a-asset-item id="key1-model" src="francisco_franco.glb"></a-asset-item>
+        <a-asset-item id="key2-model" src="triad_leader_women.glb"></a-asset-item>
+      </a-assets>
+
+      
+      <a-entity id="player" movement-controls kinematic-body="radius:0.3; height:1.6">
+        <a-camera></a-camera>
+      </a-entity>
+
+      
+      <a-entity gltf-model="#apartment" position="0 0 0" rotation="0 0 0" scale="0.01 0.01 0.01"></a-entity>
+
+      
+      <a-entity id="key1" class="clickable" gltf-model="#key1-model" position="2 0.5 -3" scale="0.01 0.01 0.01"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 2000; easing: linear"></a-entity>
+
+      <a-entity id="key2" class="clickable" gltf-model="#key2-model" position="-2 0.5 -5" scale="0.01 0.01 0.01"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 2000; easing: linear"></a-entity>
+
+      <a-entity id="door" gltf-model="#door-model" position="0 0 -8" rotation="0 90 0" scale="0.1 0.1 0.1"></a-entity>
+    </a-scene>
+
+    <script>
+      
+      catchableObject("#key1", "status_key1", "🔑");
+      catchableObject("#key2", "status_key2", "🔐");
+
+     
+      questionGate("#door", 1, "sala2.html", "status_key1");
+
+ 
+      function catchableObject(selector, statusKey, emoji){
+        const el = document.querySelector(selector);
+        el.addEventListener("click", () => {
+          localStorage.setItem(statusKey, "1");
+          Toastify({
+            text: `Has recogido ${emoji}`,
+            duration: 2000,
+            gravity: "top",
+            position: "right",
+            backgroundColor: "#4CAF50"
+          }).showToast();
+          el.parentNode.removeChild(el);
+        });
+      }
+
+     
+      function questionGate(selector, required, nextScene, statusKey){
+        const door = document.querySelector(selector);
+        if(localStorage.getItem(statusKey) == "1"){
+          door.setAttribute("visible", "true");
+        } else {
+          door.setAttribute("visible", "false");
+        }
+        door.addEventListener("click", () => {
+          if(localStorage.getItem(statusKey) == "1"){
+            window.location.href = nextScene;
+          } else {
+            Toastify({
+              text: "Necesitas la llave primero 🔑",
+              duration: 2000,
+              gravity: "top",
+              position: "right",
+              backgroundColor: "#f44336"
+            }).showToast();
+          }
+        });
+      }
+
+ 
+      document.querySelector("#door").setAttribute("visible", "false");
+    </script>
+  </body>
+</html>
