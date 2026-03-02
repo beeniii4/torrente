@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<!--
+
+        Com limitar el moviment del jugador i que no pugui traspasar parets?
+
+        1.- hem de carregar  <script src="https://cdn.rawgit.com/donmccurdy/aframe-extras/v3.8.6/dist/aframe-extras.min.js"></script>
+
+        2.- No fem servir  wasd-controls
+
+        3.- Creem una entitat jugador amb  <a-entity id="jugador" camera
+
+                                            universal-controls
+
+                                            kinematic-body
+
+                                            position="0 1.6 0">
+
+            universal-controls i kinematic-body fan que tinguin fisiques 
+
+            i es puguin controlar amb el mouse i el teclat
+
+        4.- Els objectes que volem que tinguin col·lisió han de tenir 
+
+                        static-body
+
+            Per exemple: <a-box position="10 1 0"  width="1" height="2" depth="20" static-body color="gray"></a-box>
+
+        5.- Podem fer objectes invisibles amb visible="false" i static-body que
+
+            no deixen avançar el jugador
+
+            Per exemple: <a-box position="0 1 -10" width="20" height="2" depth="1" static-body visible="false"></a-box>
+
+
+
+-->
+
+<html>
+
+  <head>
+<style>
+:root{
+  --accent:#ff6a00;
+  --dark:#ffffff;
+  --text:#eaeaea;
+}
+
+body{
+  margin:0;
+  font-family:Roboto, sans-serif;
+  background:var(--dark);
+  color:var(--text);
+}
+
+#mission{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#141414;
+  border:2px solid var(--accent);
+  padding:10px 20px;
+  border-radius:10px;
+}
+
+#inventory{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#141414;
+  border:2px solid var(--accent);
+  padding:10px 20px;
+  border-radius:10px;
+}
+</style>
+    <meta charset="utf-8">
+
+    <title>A-Frame Col·lisions bàsiques</title>
+
+
+
+    <!-- A-Frame  -->
+
+    <script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
+
+
+
+    <!-- aframe-extras (physics + controls) -->
+
+    <script src="https://cdn.rawgit.com/donmccurdy/aframe-extras/v3.8.6/dist/aframe-extras.min.js"></script>
+
+  </head>
+
+
+
+  <body>
+
+    <a-scene>
+
+
+
+      <!-- JUGADOR -->
+
+      <!-- IMPORTANT: kinematic-body + universal-controls -->
+
+      <a-entity
+
+        id="jugador"
+
+        camera
+
+        universal-controls
+
+        kinematic-body
+
+        position="0 1.6 0">
+
+
+
+        <!-- Cos visible (si volem fer debug) 
+
+        <a-cylinder
+
+          radius="0.3"
+
+          height="1.6"
+
+          color="red"
+
+          opacity="0.5">
+
+        </a-cylinder>
+
+        -->
+
+
+
+      </a-entity>
+
+
+
+      <!-- TERRA -->
+
+      <a-plane
+
+        rotation="-90 0 0"
+
+        width="20"
+
+        height="20"
+
+        color="gray"
+
+        static-body>
+
+      </a-plane>
+
+
+
+      <!-- PARET FRONT -->
+
+      <a-box
+
+        position="0 1 -10"
+
+        width="20"
+
+        height="2"
+
+        depth="1"
+
+        color="blue"
+
+        static-body>
+
+      </a-box>
+
+
+
+      <!-- PARET BACK -->
+
+      <a-box
+
+        position="0 1 10"
+
+        width="20"
+
+        height="2"
+
+        depth="1"
+
+        color="green"
+
+        static-body>
+
+      </a-box>
+
+
+
+      <!-- PARET ESQUERRA -->
+
+      <a-box
+
+        position="-10 1 0"
+
+        width="1"
+
+        height="2"
+
+        depth="20"
+
+        color="orange"
+
+        static-body>
+
+      </a-box>
+
+
+
+      <!-- PARET DRETA -->
+
+      <a-box
+
+        position="10 1 0"
+
+        width="1"
+
+        height="2"
+
+        depth="20"
+
+        color="yellow"
+
+        static-body>
+
+      </a-box>
+
+
+
+      <!-- LLUM -->
+
+      <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+
+
+
+    </a-scene>
+
+  </body>
+
+</html>
